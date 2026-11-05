@@ -1,6 +1,8 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
+import cta from "../blogs/blogs-images/Group.png";
 import Link from "next/link";
 // import FAQTemplate from "../components/FAQTemplate.jsx";
 
@@ -9,6 +11,12 @@ export const metadata = {
   description: "Company growth is not only about expanding business operations – it is also a significant opportunity for employees.",
 };
 
+
+const sections = [
+  { id: "why-is-this-relevant-now", title: "Why is this relevant now?" },
+  { id: "opportunities-created-by-growth", title: "Opportunities created by growth" },
+  { id: "challenges-growth-can-bring", title: "Challenges growth can bring:" },
+];
 
 export default function CompanyGrows() {
   //   const faqs = [
@@ -33,9 +41,8 @@ export default function CompanyGrows() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="why-is-this-relevant-now">
             <p>
               Company growth is not only about expanding business operations –
               it is also a significant opportunity for employees. As an
@@ -54,7 +61,7 @@ export default function CompanyGrows() {
             </p>
           </section>
 
-          <section>
+          <section id="opportunities-created-by-growth">
             <h2>Opportunities created by growth</h2>
             <h3>Career development and advancement</h3>
             <p>
@@ -95,7 +102,7 @@ export default function CompanyGrows() {
             </p>
           </section>
 
-          <section>
+          <section id="challenges-growth-can-bring">
             <h2>Challenges growth can bring:</h2>
             <h3>Change management and uncertainty</h3>
             <p>
@@ -129,8 +136,7 @@ export default function CompanyGrows() {
               well – if they choose to embrace it.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       {/* FAQs Section */}
       {/* <FAQTemplate title="FAQs" faqs={faqs} /> */}
@@ -139,7 +145,7 @@ export default function CompanyGrows() {
       <section className="blog-container">
         <div className="blog-contact-us-section">
           <div className="blog-left-image only-windows">
-            <Image src="/blogs-images/Group.png" alt="Contact Us" />
+            <Image src={cta} alt="Contact Us" />
           </div>
 
           <div className="blog-right-content">

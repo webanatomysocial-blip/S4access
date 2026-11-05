@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img22 from './blogs-images/blog1-img.jpg'
@@ -12,23 +13,22 @@ export const metadata = {
 };
 
 
+const sections = [
+  { id: "introduction", title: "Introduction" },
+  { id: "context-and-background", title: "Context and Background" },
+  { id: "industry-demand-and-job-market-trends", title: "Industry Demand and Job Market Trends" },
+  { id: "saps-own-evolution", title: "SAP’s Own Evolution" },
+  { id: "career-path-considerations", title: "Career Path Considerations" },
+  { id: "takeaways", title: "Takeaways" },
+  { id: "conclusion", title: "Conclusion" },
+];
+
 export default function Blog1() {
   return (
     <>
       
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img22} alt="" />
-
-        <div className="hero-overlay-section">
-          <h1>Is the SAP Certification Still Valid for Your Career in 2025?</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="introduction">
             <h2>Introduction</h2>
             <p>
               In a rapidly evolving digital landscape, professionals are
@@ -40,7 +40,7 @@ export default function Blog1() {
             </p>
           </section>
 
-          <section>
+          <section id="context-and-background">
             <h2>Context and Background</h2>
             <p>
               SAP certifications validate expertise in various areas such as SAP
@@ -59,7 +59,7 @@ export default function Blog1() {
             </p>
           </section>
 
-          <section>
+          <section id="industry-demand-and-job-market-trends">
             <h2>Industry Demand and Job Market Trends</h2>
             <p>
               SAP remains deeply embedded in many large organizations. Roles
@@ -84,7 +84,7 @@ export default function Blog1() {
             </p>
           </section>
 
-          <section>
+          <section id="saps-own-evolution">
             <h2>SAP’s Own Evolution</h2>
             <p>
               SAP has updated its certification programs to align with its
@@ -98,7 +98,7 @@ export default function Blog1() {
             </p>
           </section>
 
-          <section>
+          <section id="career-path-considerations">
             <h2>Career Path Considerations</h2>
             <p>
               For consultants, developers, and analysts working in SAP
@@ -110,7 +110,7 @@ export default function Blog1() {
             </p>
           </section>
 
-          <section>
+          <section id="takeaways">
             <h2>Takeaways</h2>
             <ul>
               <li>
@@ -134,7 +134,7 @@ export default function Blog1() {
             </ul>
           </section>
 
-          <section>
+          <section id="conclusion">
             <h2>Conclusion</h2>
             <p>
               SAP certification is not obsolete—it’s evolving. For professionals
@@ -146,23 +146,7 @@ export default function Blog1() {
               and lifelong learning are just as important as credentials.
             </p>
           </section>
-        </div>
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-
-
-      </section> */}
-      </div>
+        </BlogArticleLayout>
       <section className="blog-container">
         <div className="blog-contact-us-section">
           {/* Left Image */}

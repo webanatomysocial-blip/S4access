@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img23 from './blogs-images/1.jpg';
@@ -12,6 +13,12 @@ export const metadata = {
   description: "Explore practical strategies to overcome SAP access challenges, improve governance, reduce risks, and create lasting business value.",
 };
 
+
+const sections = [
+  { id: "understanding-the-audit-what-are-they-re", title: "Understanding the Audit: What Are They Really Looking For?" },
+  { id: "talk-to-the-auditor-clarify-scope-expect", title: "Talk to the Auditor: Clarify Scope, Expectations—and Expertise" },
+  { id: "make-audits-work-for-you", title: "Make Audits Work for You" },
+];
 
 export default function Blog3() {
   const faqs = [
@@ -37,18 +44,8 @@ export default function Blog3() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img23} alt="" />
-        <div className="hero-overlay-section">
-          <h1>Understanding SAP Access Management Audits: Turning Frustration into Value</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               When speaking with SAP customers, one sentiment comes up again and
               again: audits are frustrating. Many teams feel that audit
@@ -82,7 +79,7 @@ export default function Blog3() {
             </ul>
           </section>
 
-          <section>
+          <section id="understanding-the-audit-what-are-they-re">
             <h2>Understanding the Audit: What Are They Really Looking For?</h2>
             <p>
               Before diving into{" "}
@@ -132,7 +129,7 @@ export default function Blog3() {
             </p>
           </section>
 
-          <section>
+          <section id="talk-to-the-auditor-clarify-scope-expect">
             <h2>
               Talk to the Auditor: Clarify Scope, Expectations—and Expertise
             </h2>
@@ -160,7 +157,7 @@ export default function Blog3() {
             </p>
           </section>
 
-          <section>
+          <section id="make-audits-work-for-you">
             <h2>Make Audits Work for You</h2>
             <p>
               SAP access audits don’t have to be painful—at least not always.
@@ -175,23 +172,7 @@ export default function Blog3() {
               make audits work for you.
             </p>
           </section>
-        </div>
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-
-
-      </section> */}
-      </div>
+        </BlogArticleLayout>
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />
       </div>

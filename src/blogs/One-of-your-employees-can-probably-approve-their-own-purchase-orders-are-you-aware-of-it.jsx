@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import Link from "next/link";
@@ -10,6 +11,15 @@ export const metadata = {
   description: "SAP Access Governance SoD Risk reveals control gaps where users can create and approve transactions, increasing fraud and audit risks.",
 };
 
+
+const sections = [
+  { id: "how-it-happens", title: "How it happens" },
+  { id: "what-this-means-for-the-cfo", title: "What this means for the CFO" },
+  { id: "what-this-means-for-the-cio", title: "What this means for the CIO" },
+  { id: "why-it-persists", title: "Why it persists" },
+  { id: "the-fix-is-not-complicated-but-it-requir", title: "The fix is not complicated. But it requires a decision." },
+  { id: "the-question-worth-asking-this-quarter", title: "The question worth asking this quarter" },
+];
 
 export default function Blog40() {
   const faqs = [
@@ -34,9 +44,8 @@ export default function Blog40() {
   return (
     <>
       
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               One of your employees can probably approve their own purchase
               orders. In most SAP environments where <Link href="/services/sod-role-redesign">role design</Link> has not been
@@ -51,7 +60,7 @@ export default function Blog40() {
             </p>
           </section>
 
-          <section>
+          <section id="how-it-happens">
             <h2>How it happens</h2>
             <p>
               A user—often a long‑tenured employee whose role has evolved over
@@ -80,7 +89,7 @@ export default function Blog40() {
             </p>
           </section>
 
-          <section>
+          <section id="what-this-means-for-the-cfo">
             <h2>What this means for the CFO</h2>
             <p>
               Unmitigated Segregation of Duties conflicts create a real gap in
@@ -120,7 +129,7 @@ export default function Blog40() {
             </p>
           </section>
 
-          <section>
+          <section id="what-this-means-for-the-cio">
             <h2>What this means for the CIO</h2>
             <p>
               This is a governance failure, not a technical one. The SAP system
@@ -145,7 +154,7 @@ export default function Blog40() {
             </p>
           </section>
 
-          <section>
+          <section id="why-it-persists">
             <h2>Why it persists</h2>
             <p>
               Most organisations are aware of Segregation of Duties as a
@@ -169,7 +178,7 @@ export default function Blog40() {
             <p>The conflicts persist in the space between those functions.</p>
           </section>
 
-          <section>
+          <section id="the-fix-is-not-complicated-but-it-requir">
             <h2>The fix is not complicated. But it requires a decision.</h2>
             <p>
               Addressing <Link href="/blogs/sod-management-concepts">SAP SoD conflicts</Link> does not require new technology. It
@@ -198,7 +207,7 @@ export default function Blog40() {
             </p>
           </section>
 
-          <section>
+          <section id="the-question-worth-asking-this-quarter">
             <h2>The question worth asking this quarter</h2>
             <p>
               Has your organisation ever mapped which SAP users have conflicting
@@ -214,8 +223,7 @@ export default function Blog40() {
               conflicts that existed then still exist now.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
       {/* Faq Section */}
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQ's" faqs={faqs} />

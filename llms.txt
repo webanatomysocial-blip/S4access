@@ -1,0 +1,101 @@
+# s4access
+
+> s4access is a specialist SAP access management and security company based in Finland, serving organizations in the Nordic region. Its focus includes SAP access management, access governance, SAP access risk management, Segregation of Duties (SoD), outsourced SAP access management, SAP license compliance, and secure SAP environments.
+
+s4access provides specialist SAP access management and governance services for organizations managing complex SAP landscapes, including SAP ECC and SAP S/4HANA environments.
+
+## Core Services
+
+- [SAP Access Risk & SoD Management](https://s4access.com/services/access-risk-sod-management): Managed SAP Access Risk Management and Segregation of Duties (SoD) services for identifying, monitoring, and managing SAP access risks and supporting access governance.
+
+- [Outsourced SAP Access Management](https://s4access.com/services/outsourced-access-management): End-to-end outsourced SAP Access Management through the SAM service, covering access management, access governance, access risks, Segregation of Duties (SoD), and SAP license compliance.
+
+## SAP Access Management
+
+s4access focuses on secure and governed management of SAP user access and authorizations.
+
+Key areas include:
+
+- SAP access management
+- SAP access governance
+- SAP access risk management
+- Segregation of Duties (SoD)
+- SAP role and authorization management
+- SAP license compliance
+- SAP security
+- Emergency and privileged access management
+- SAP ECC access management
+- SAP S/4HANA access management
+
+## SAP Access Risk and SoD Management
+
+The s4access Access Risk & SoD Management service is designed to identify, monitor, and prevent SAP access risks and Segregation of Duties conflicts.
+
+The service includes:
+
+- SAP access risk identification
+- Segregation of Duties analysis
+- SAP SoD risk definitions
+- Access risk monitoring
+- Access governance support
+- Compliance and audit support
+- Support for SAP ECC and SAP S/4HANA environments
+
+The service is delivered as a managed solution with a fixed monthly fee and is designed to provide access-risk analysis without requiring specialized access-risk resources from the customer.
+
+## Outsourced SAP Access Management
+
+SAM (SAP Access Management) is s4access's outsourced SAP access management service.
+
+SAM combines SAP access management expertise, s4access access management practices, and cloud-based analytics to support ongoing SAP access governance.
+
+The service covers:
+
+- SAP access management
+- Access governance
+- Access risk management
+- Segregation of Duties (SoD)
+- SAP license compliance
+- Ongoing SAP access management support
+
+SAM is offered as a managed service with a fixed monthly price.
+
+## SAP Environments
+
+s4access supports SAP access governance across:
+
+- SAP ECC
+- SAP S/4HANA
+- Complex enterprise SAP landscapes
+
+## Business Areas Supported
+
+s4access helps organizations address:
+
+- SAP access governance
+- Access and authorization risks
+- Segregation of Duties controls
+- SAP compliance and audit requirements
+- SAP access management workload
+- SAP license compliance
+- Consistent access management processes
+
+## Company
+
+s4access is based in Finland, with its main office in Helsinki and headquarters in Porvoo.
+
+The company focuses on SAP access management, access governance, SAP security, and related access-risk services.
+
+## Insights
+
+- [Autumn 2025 Outlook: SAP Security & Access Governance](https://s4access.com/blogs/autumn-2025-outlook): s4access perspectives on SAP security, SAP access management, access governance, operational challenges, and improving SAP access management practices.
+
+- [SAP Access Management: Best Practices and Common Pitfalls](https://s4access.com/blogs/best-practices-and-pitfalls): Guidance on SAP S/4HANA Fiori access, role governance, controlled changes, testing, and access-related risks.
+
+- [Building Display Roles the Smart Way in SAP S/4HANA](https://s4access.com/blogs/building-display-roles-the-smart-way-in-sap-s4hana): Guidance on SAP S/4HANA display roles, authorization design, Fiori considerations, testing, and access controls.
+
+## Primary Resources
+
+- [s4access](https://s4access.com/): Main website and company information.
+- [SAP Access Risk & SoD Management](https://s4access.com/services/access-risk-sod-management): SAP access risk and Segregation of Duties management service.
+- [Outsourced SAP Access Management](https://s4access.com/services/outsourced-access-management): Outsourced SAP Access Management and SAM service.

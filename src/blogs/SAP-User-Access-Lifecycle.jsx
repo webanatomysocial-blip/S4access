@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "./blogs-images/Group.png";
@@ -9,6 +10,16 @@ export const metadata = {
   title: "SAP User Access Lifecycle: Improve Security & Compliance",
   description: "Understand the SAP User Access Lifecycle and learn how effective access management reduces risks, strengthens compliance, and improves security.",
 };
+const sections = [
+  { id: "onboarding-phase", title: "The Onboarding Phase: Setting the Foundation" },
+  { id: "active-employment", title: "Active Employment: Continuous Access Management" },
+  { id: "offboarding", title: "Offboarding: Securing the Exit" },
+  { id: "governance-frameworks", title: "Governance Frameworks That Work" },
+  { id: "conclusion", title: "Conclusion" },
+  { id: "how-mature", title: "How mature is your SAP access governance?" },
+  { id: "faqs", title: "FAQ's" },
+];
+
 export default function SAPUserAccessLifecycle() {
   const faqs = [
     {
@@ -143,14 +154,14 @@ export default function SAPUserAccessLifecycle() {
         }}
       />
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
+      <BlogArticleLayout sections={sections} title={metadata.title}>
           <p>
             SAP user management is among the most important responsibilities in
             enterprise IT governance. Managing it well is how organizations
             sustain security, compliance, and operational efficiency.
           </p>
 
+          <section id="onboarding-phase">
           <h2>The Onboarding Phase: Setting the Foundation</h2>
           <p>
             The access process for any new hire begins immediately. Access
@@ -186,6 +197,9 @@ export default function SAPUserAccessLifecycle() {
             compliance reviews and security investigations.
           </p>
 
+          </section>
+
+          <section id="active-employment">
           <h2>Active Employment: Continuous Access Management</h2>
           <p>
             Access lifecycle management continues throughout an employee's
@@ -217,6 +231,9 @@ export default function SAPUserAccessLifecycle() {
             automatically trigger the corresponding access reviews.
           </p>
 
+          </section>
+
+          <section id="offboarding">
           <h2>Offboarding: Securing the Exit</h2>
           <p>
             Departure brings security challenges that demand immediate,
@@ -255,6 +272,9 @@ export default function SAPUserAccessLifecycle() {
             convincingly.
           </p>
 
+          </section>
+
+          <section id="governance-frameworks">
           <h2>Governance Frameworks That Work</h2>
           <p>
             Sustainable access lifecycle management rests on documented
@@ -281,6 +301,9 @@ export default function SAPUserAccessLifecycle() {
             compliance status.
           </p>
 
+          </section>
+
+          <section id="conclusion">
           <h2>Conclusion</h2>
           <p>
             The SAP user access lifecycle is about far more than administrative
@@ -294,6 +317,9 @@ export default function SAPUserAccessLifecycle() {
             efficiently and securely?
           </p>
 
+          </section>
+
+          <section id="how-mature">
           <h2>How mature is your SAP access governance?</h2>
           <p>
             Most organizations are strong in some phases of the lifecycle and
@@ -302,12 +328,12 @@ export default function SAPUserAccessLifecycle() {
             helps you find those gaps and close them before they become findings
             in an audit.
           </p>
+          </section>
 
-          <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
+          <div id="faqs" className="faq-pad-section" style={{ paddingLeft: "10px" }}>
             <FAQTemplate title="FAQ's" faqs={faqs} />
           </div>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

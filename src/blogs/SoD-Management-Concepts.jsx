@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img22 from './blogs-images/2.jpg';
@@ -11,6 +12,9 @@ export const metadata = {
   title: "SoD Management Concepts in SAP | Reduce Access Risks Today",
   description: "Understand SAP SoD Management Concepts, reduce segregation of duties risks, improve compliance, and strengthen access governance controls.",
 };
+
+const sections = [
+];
 
 export default function Blog2() {
     const faqs = [
@@ -36,18 +40,8 @@ export default function Blog2() {
         <>
             
 
-            <div className="breach-article-wrapper">
-                {/* Hero Section */}
-                {/* <div className="breach-hero-banner">
-        <Image src={img22} alt="" />
-        <div className="hero-overlay-section">
-          <h1>Autumn 2025 Outlook: Navigating SAP Security and Access Management in a New Market Reality – Is There a Way Forward?</h1>
-        </div>
-      </div> */}
-
-                {/* Blog Content */}
-                <div className="breach-article-content">
-                    <section>
+            <BlogArticleLayout sections={sections} title={metadata.title}>
+                    <section id="overview">
                         <p>
                             Segregation of Duties (SoD) is a foundational internal control designed to reduce the risk of errors, fraud, and misuse of authority. In simple terms, it ensures that no single user has end-to-end control over a critical business process. While SoD is often associated with audits and compliance, its real value lies in protecting business integrity and operational stability, especially in complex ERP environments.
                         </p>
@@ -68,9 +62,7 @@ export default function Blog2() {
                     </section>
 
 
-                </div>
-
-            </div>
+                </BlogArticleLayout>
 
             <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
                 <FAQTemplate title="FAQs" faqs={faqs} />

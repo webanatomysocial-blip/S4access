@@ -4,11 +4,21 @@ import "./Internal-Blog.css";
 import cta from "./blogs-images/Group.png";
 import Link from "next/link";
 import FAQTemplate from "../components/FAQTemplate.jsx";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 
 export const metadata = {
   title: "How Leading CISOs Are Approaching SAP Access Management in 2026",
   description: "Learn how leading CISOs are transforming SAP access management from a technical IT issue into a strategic enterprise risk priority in 2026.",
 };
+
+const sections = [
+  { id: "not-just-an-it-issue", title: "They no longer treat SAP Access as an IT issue" },
+  { id: "linking-to-audit-and-compliance", title: "They’re linking SAP access directly to audit and compliance outcomes" },
+  { id: "demanding-visibility", title: "They demand visibility, not reassurance" },
+  { id: "s4hana-as-a-control-reset", title: "They use S/4HANA migration as a control reset" },
+  { id: "the-common-thread", title: "The common thread" },
+  { id: "faqs", title: "FAQs" },
+];
 
 
 const CISOBlogs2026 = () => {
@@ -34,9 +44,8 @@ const CISOBlogs2026 = () => {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Blog Content */}
-        <div className="breach-article-content">
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+        <section id="overview">
           <p>
             Yet in many organisations, SAP Access Management still sits in a
             blind spot: technically managed, but strategically unowned.
@@ -45,7 +54,9 @@ const CISOBlogs2026 = () => {
             The most forward‑thinking CISOs are changing that. Here’s what sets
             their approach apart.
           </p>
+        </section>
 
+        <section id="not-just-an-it-issue">
           <h2>They no longer treat SAP Access as an IT issue</h2>
           <p>
             Access sprawl in SAP is rarely intentional. It accumulates over
@@ -55,7 +66,9 @@ const CISOBlogs2026 = () => {
             exercise. They position it alongside cyber risk, fraud prevention,
             and regulatory exposure — where it belongs.
           </p>
+        </section>
 
+        <section id="linking-to-audit-and-compliance">
           <h2>
             They’re linking SAP access directly to audit and compliance outcomes
           </h2>
@@ -68,7 +81,9 @@ const CISOBlogs2026 = () => {
             regulatory obligations, CISOs make both the risk and the remediation
             effort visible to the business.
           </p>
+        </section>
 
+        <section id="demanding-visibility">
           <h2>They demand visibility, not reassurance</h2>
           <p>
             There’s a critical difference between being told that access is
@@ -80,7 +95,9 @@ const CISOBlogs2026 = () => {
             exceptions are being tracked, and remediation efforts are being
             properly documented.
           </p>
+        </section>
 
+        <section id="s4hana-as-a-control-reset">
           <h2>They use S/4HANA migration as a control reset</h2>
           <p>
             For organisations moving or mid-journey to <a href="https://s4access.com/blogs/Building-Display-Roles-the-Smart-Way-in-SAP-S4HANA">SAP S/4HANA</a>, the best
@@ -89,7 +106,9 @@ const CISOBlogs2026 = () => {
             legacy entitlements, and embed access governance from day one. Those
             who delay simply carry old problems into a new platform.
           </p>
+        </section>
 
+        <section id="the-common-thread">
           <h2>The common thread</h2>
           <p>
             What distinguishes the most effective CISOs in SAP security isn’t a
@@ -103,11 +122,13 @@ const CISOBlogs2026 = () => {
             control and accountability into SAP access, ensuring that audit
             preparedness is continuous.
           </p>
-        </div>
-      </div>
-      <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
-        <FAQTemplate title="FAQs" faqs={faqs} />
-      </div>
+        </section>
+
+        <section id="faqs" className="faq-pad-section">
+          <FAQTemplate title="FAQs" faqs={faqs} />
+        </section>
+      </BlogArticleLayout>
+
       <section className="blog-container">
         <div className="blog-contact-us-section">
           {/* Left Image */}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from 'react';
 import './Internal-Blog.css';
 // import img23 from './blogs-images/1.jpg';
@@ -13,6 +14,12 @@ export const metadata = {
   description: "Build secure SAP custom solutions with RICEFW security guidelines that minimize vulnerabilities, strengthen controls, and support compliance.",
 };
 
+
+const sections = [
+  { id: "reports-more-than-just-data-on-a-screen", title: "Reports: More Than Just Data on a Screen" },
+  { id: "interfaces-security-doesnt-end-at-the-sa", title: "Interfaces: Security Doesn’t End at the SAP Boundary" },
+  { id: "conversions-one-time-loads-long-term-ris", title: "Conversions: One-Time Loads, Long-Term Risks" },
+];
 
 export default function Blog3() {
     const faqs = [
@@ -37,19 +44,8 @@ export default function Blog3() {
     return (
         <>
             
-            <div className="breach-article-wrapper">
-                {/* Hero Section */}
-                {/* <div className="breach-hero-banner">
-        <Image src={img23} alt="" />
-        <div className="hero-overlay-section">
-          <h1>Understanding SAP Access Management Audits: Turning Frustration into Value</h1>
-        </div>
-      </div> */}
-
-                {/* Blog Content */}
-
-                <div className="breach-article-content">
-                    <section>
+            <BlogArticleLayout sections={sections} title={metadata.title}>
+                    <section id="overview">
                         <p>
                             When talking about SAP security, most conversations revolve around roles, authorizations, and
                             segregation of duties. But there’s another critical piece that often slips under the radar: RICEFW
@@ -76,9 +72,9 @@ export default function Blog3() {
                             compliant. Let us look at what that means in practice.
                         </p>
                     </section>
-                    <section>
+                    <section id="reports-more-than-just-data-on-a-screen">
                         <h2>
-                            Reports: More Than Just Data on a Screenons:
+                            Reports: More Than Just Data on a Screen
                         </h2>
                         <p>
                             Reports seem harmless after all, they are just showing data, right? But a poorly secured report
@@ -95,7 +91,7 @@ export default function Blog3() {
                             taken out of the system.</p>
                     </section>
 
-                    <section>
+                    <section id="interfaces-security-doesnt-end-at-the-sa">
                         <h2>Interfaces: Security Doesn’t End at the SAP Boundary</h2>
                         <p>
                             Interfaces are the pipes connecting SAP to the outside world. The biggest risk? Assuming that
@@ -114,7 +110,7 @@ export default function Blog3() {
                         </p>
                     </section>
 
-                    <section>
+                    <section id="conversions-one-time-loads-long-term-ris">
                         <h2>Conversions: One-Time Loads, Long-Term Risks
                         </h2>
                         <p>Conversions often happen during projects or migrations, but the security impact lasts much
@@ -136,28 +132,11 @@ export default function Blog3() {
                         </p>
                     </section>
 
-                    <section>
+                    <section id="continue-reading">
                         <div className="front-btn-container" ><Link href="/blogs/RICEFW-Security-Guidelines-Part-2" className="front-btn">Continue reading part II, to learn more about RICEFW security in custom developments.</Link></div>
                         <p>In the next post, we'll explore Enhancements, Forms, and Workflows - components that often bypass standard SAP controls. Learn how to secure them effectively.</p>
                     </section>
-                </div>
-                {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-
-
-      </section> */}
-
-            </div>
+                </BlogArticleLayout>
             <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
                 <FAQTemplate title="FAQs" faqs={faqs} />
             </div>

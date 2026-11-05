@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -10,6 +11,14 @@ export const metadata = {
   description: "Explore RICEFW security guidelines for SAP custom development to minimize security risks, ensure compliance, and improve code quality.",
 };
 
+
+const sections = [
+  { id: "enhancements-small-changes-big-security", title: "Enhancements: Small Changes, Big Security Gaps" },
+  { id: "forms-looks-innocent-holds-sensitive-dat", title: "Forms: Looks Innocent, Holds Sensitive Data" },
+  { id: "workflows-automating-processes-not-privi", title: "Workflows: Automating Processes, Not Privileges" },
+  { id: "tables-the-temptation-of-direct-access", title: "Tables: The Temptation of Direct Access" },
+  { id: "making-ricefw-secure-by-design", title: "Making RICEFW Secure by Design" },
+];
 
 export default function Blog9() {
   const faqs = [
@@ -35,25 +44,8 @@ export default function Blog9() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img24} alt="" />
-
-        <div className="hero-overlay-section">
-          <h1>Managing Public Views in Fiori S/4HANA: Best Practices and Pitfalls</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="back-btn-container">
-          <Link href="/blogs/RICEFW-Security-Guidelines" className="back-btn">
-            Click here to start with Part I to understand the basics of RICEFW
-            security.
-          </Link>
-        </div>
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               When discussing{" "}
               <a href="https://s4access.com/services">SAP security</a>, the
@@ -65,7 +57,7 @@ export default function Blog9() {
             </p>
           </section>
 
-          <section>
+          <section id="enhancements-small-changes-big-security">
             <h2>Enhancements: Small Changes, Big Security Gaps</h2>
 
             <p>
@@ -95,7 +87,7 @@ export default function Blog9() {
             </p>
           </section>
 
-          <section>
+          <section id="forms-looks-innocent-holds-sensitive-dat">
             <h2>Forms: Looks Innocent, Holds Sensitive Data</h2>
 
             <p>
@@ -119,7 +111,7 @@ export default function Blog9() {
             </p>
           </section>
 
-          <section>
+          <section id="workflows-automating-processes-not-privi">
             <h2>Workflows: Automating Processes, Not Privileges</h2>
 
             <p>
@@ -148,7 +140,7 @@ export default function Blog9() {
             </p>
           </section>
 
-          <section>
+          <section id="tables-the-temptation-of-direct-access">
             <h2>Tables: The Temptation of Direct Access</h2>
 
             <p>
@@ -177,7 +169,7 @@ export default function Blog9() {
             </p>
           </section>
 
-          <section>
+          <section id="making-ricefw-secure-by-design">
             <h2>Making RICEFW Secure by Design</h2>
 
             <p>
@@ -198,24 +190,7 @@ export default function Blog9() {
               security meets reality.
             </p>
           </section>
-        </div>
-
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-
-
-      </section> */}
-      </div>
+        </BlogArticleLayout>
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />
       </div>

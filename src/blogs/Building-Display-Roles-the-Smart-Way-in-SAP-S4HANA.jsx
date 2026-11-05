@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img22 from './blogs-images/2.jpg';
@@ -12,6 +13,15 @@ export const metadata = {
   description: "Build SAP S/4HANA display roles the smart way with best practices that improve security, simplify access management, and support compliance.",
 };
 
+
+const sections = [
+  { id: "why-display-roles-matter", title: "Why display roles matter" },
+  { id: "understanding-users-needs", title: "Understanding users needs" },
+  { id: "fiori-considerations", title: "Fiori considerations" },
+  { id: "real-life-example", title: "Real-Life example" },
+  { id: "documentation-useful-tools", title: "Documentation & useful tools" },
+  { id: "final-checks", title: "Final checks" },
+];
 
 export default function Blog10() {
   const faqs = [
@@ -37,18 +47,8 @@ export default function Blog10() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img22} alt="" />
-        <div className="hero-overlay-section">
-          <h1>Autumn 2025 Outlook: Navigating SAP Security and Access Management in a New Market Reality – Is There a Way Forward?</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="why-display-roles-matter">
             <h2>Why display roles matter</h2>
             <p>
               In many SAP S/4HANA implementations, one of the under-appreciated
@@ -65,7 +65,7 @@ export default function Blog10() {
               .
             </p>
           </section>
-          <section>
+          <section id="understanding-users-needs">
             <h2>Understanding users needs</h2>
             <p>
               The first step is to understand exactly what the user needs to see
@@ -81,7 +81,7 @@ export default function Blog10() {
               case.
             </p>
           </section>
-          <section>
+          <section id="fiori-considerations">
             <h2>Fiori considerations</h2>
             <p>
               For Fiori, check catalogs and apps carefully - some “read-only”
@@ -91,7 +91,7 @@ export default function Blog10() {
             </p>
           </section>
 
-          <section>
+          <section id="real-life-example">
             <h2>Real-Life example</h2>
             <p>
               A real-life example makes this clearer: in one project, the
@@ -105,7 +105,7 @@ export default function Blog10() {
             </p>
           </section>
 
-          <section>
+          <section id="documentation-useful-tools">
             <h2>Documentation & useful tools</h2>
             <p>
               Following this kind of example, naming and documentation become
@@ -138,7 +138,7 @@ export default function Blog10() {
             </ul>
           </section>
 
-          <section>
+          <section id="final-checks">
             <h2>Final checks</h2>
             <p>
               Display roles are about trust and control. Done right, they let
@@ -147,7 +147,7 @@ export default function Blog10() {
               last time you checked them?
             </p>
           </section>
-          <section>
+          <section id="user-level-access">
             <p>
               Also, don’t forget to review access on the user level, sometimes a
               user can still get 01, 02, or other change activities through
@@ -155,21 +155,7 @@ export default function Blog10() {
               true “display-only” access.
             </p>
           </section>
-        </div>
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-      </section> */}
-      </div>
+        </BlogArticleLayout>
 
       {/* Faq Section */}
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>

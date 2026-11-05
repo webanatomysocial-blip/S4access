@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -10,6 +11,13 @@ export const metadata = {
   description: "When creating HANA database users and authorizations for custom-made schema structures",
 };
 
+
+const sections = [
+  { id: "native-hana-database-authorizations", title: "Native HANA Database Authorizations" },
+  { id: "challenges-of-ad-hoc-authorization-manag", title: "Challenges of Ad-Hoc Authorization Management" },
+  { id: "the-importance-of-a-well-designed-role-c", title: "The Importance of a Well-Designed Role Concept" },
+  { id: "transitioning-to-role-based-access", title: "Transitioning to Role-Based Access" },
+];
 
 export default function Blog12() {
   const faqs = [
@@ -39,9 +47,8 @@ export default function Blog12() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="native-hana-database-authorizations">
             <h2>Native HANA Database Authorizations</h2>
             <p>
               When creating HANA database users and authorizations for
@@ -56,7 +63,7 @@ export default function Blog12() {
             </p>
           </section>
 
-          <section>
+          <section id="challenges-of-ad-hoc-authorization-manag">
             <h2>Challenges of Ad-Hoc Authorization Management</h2>
             <p>So, what happens with the quick-and-dirty approach?</p>
 
@@ -94,7 +101,7 @@ export default function Blog12() {
             </p>
           </section>
 
-          <section>
+          <section id="the-importance-of-a-well-designed-role-c">
             <h2>The Importance of a Well-Designed Role Concept</h2>
             <p>
               A well-designed HANA role concept provides structure and enables
@@ -121,7 +128,7 @@ export default function Blog12() {
             </p>
           </section>
 
-          <section>
+          <section id="transitioning-to-role-based-access">
             <h2>Transitioning to Role-Based Access</h2>
             <p>
               Even if a role concept was not implemented initially and the HANA
@@ -145,8 +152,7 @@ export default function Blog12() {
               headache.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       {/* FAQs Section */}
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>

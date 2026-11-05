@@ -37,15 +37,19 @@ const Blogs = ({ backgroundColor, limit = 3 }) => {
           {sortedBlogs.slice(0, visibleCount).map((metadata, index) => {
             const imageUrl = typeof metadata.image === 'string' ? metadata.image : (metadata.image?.src || "/images/placeholder.jpg");
             return (
-              <div key={index} className="inner-news-blogs-container">
+              <Link
+                key={index}
+                href={`/blogs/${metadata.slug}`}
+                className="inner-news-blogs-container"
+                style={{ textDecoration: "none" }}
+                aria-label={`Read more about ${metadata.title}`}
+              >
                 <Suspense fallback={<BlogCardSkeleton />}>
                   <div className="blog-text">
                     <p className="text-black">BLOG</p>
-                    <Link href={`/blogs/${metadata.slug}`} style={{ textDecoration: "none" }}>
-                      <h3 className="sub-big-heading-text-black">
-                        {metadata.title}
-                      </h3>
-                    </Link>
+                    <h3 className="sub-big-heading-text-black">
+                      {metadata.title}
+                    </h3>
                   </div>
                   <div
                     className="image-hover-text-come"
@@ -53,21 +57,16 @@ const Blogs = ({ backgroundColor, limit = 3 }) => {
                   >
                     <div className="inner-text-come">
                       <div>
-                        <Link href={`/blogs/${metadata.slug}`} style={{ textDecoration: "none" }}>
-                          <p className="small-text-black">{metadata.excerpt}</p>
-                        </Link>
+                        <p className="small-text-black">{metadata.excerpt}</p>
                       </div>
-                      <Link href={`/blogs/${metadata.slug}`}
-                        className="read-more-btn-blue"
-                        aria-label={`Read more about ${metadata.title}`}
-                      >
+                      <span className="read-more-btn-blue">
                         Read More{" "}
                         <i className="bi bi-arrow-right arrow-icon"></i>
-                      </Link>
+                      </span>
                     </div>
                   </div>
                 </Suspense>
-              </div>
+              </Link>
             );
           })}
         </div>

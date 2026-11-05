@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img24 from './blogs-images/3.jpg'
@@ -12,6 +13,12 @@ export const metadata = {
   description: "Understand SAP access control best practices, avoid costly mistakes, and strengthen compliance with effective access governance.",
 };
 
+
+const sections = [
+  { id: "controlled-creation-via-development-syst", title: "Controlled Creation via Development System" },
+  { id: "direct-creation-in-production-proceed-wi", title: "Direct Creation in Production: Proceed with Caution" },
+  { id: "recommendation", title: "Recommendation" },
+];
 
 export default function Blog4() {
   const faqs = [
@@ -38,19 +45,8 @@ export default function Blog4() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img24} alt="" />
-
-        <div className="hero-overlay-section">
-          <h1>Managing Public Views in Fiori S/4HANA: Best Practices and Pitfalls</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               In{" "}
               <a href="https://s4access.com/blogs/Best-Practices-and-Pitfalls">
@@ -64,7 +60,7 @@ export default function Blog4() {
             </p>
           </section>
 
-          <section>
+          <section id="controlled-creation-via-development-syst">
             <h2>Controlled Creation via Development System</h2>
             <p>
               To maintain governance and consistency, public views should be
@@ -78,7 +74,7 @@ export default function Blog4() {
             </ul>
           </section>
 
-          <section>
+          <section id="direct-creation-in-production-proceed-wi">
             <h2>Direct Creation in Production: Proceed with Caution</h2>
             <p>
               While SAP allows business users -including key users -to create
@@ -98,7 +94,7 @@ export default function Blog4() {
             </ul>
           </section>
 
-          <section>
+          <section id="recommendation">
             <h2>Recommendation</h2>
             <p>
               To avoid these pitfalls, organizations should:
@@ -124,24 +120,7 @@ export default function Blog4() {
               Apps/Reports deployed on BTP.
             </p>
           </section>
-        </div>
-
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-
-
-      </section> */}
-      </div>
+        </BlogArticleLayout>
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />
       </div>

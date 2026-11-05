@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { blogMetadata } from "../../../blogs/metadata.js";
 import Blogs from "../../../components/Blog";
+import BlogShareButton from "../../../components/blog/BlogShareButton";
 import "../../../blogs/Internal-Blog.css";
 
 // We need to map the slug or id to the exact component file
@@ -31,8 +32,18 @@ import WhenACompanyGrows from "../../../blogs/When-a-company-grows-what-opportun
 import SAPRoleBloat from "../../../blogs/SAP-Role-Bloat-FUE-Licensing-Costs.jsx";
 import SAPUserAccessLifecycle from "../../../blogs/SAP-User-Access-Lifecycle.jsx";
 import TheHardestPartOfSAPSecurity from "../../../blogs/The-Hardest-Part-of-SAP-Security-Isnt-the-Technology.jsx";
+import SAPSoDMitigationWhatActuallyWorks from "../../../blogs/SAP-SoD-Mitigation-What-Actually-Works.jsx";
+import SAPUserAccessReviewsWhatAuditorsLookFor from "../../../blogs/SAP-User-Access-Reviews-What-Auditors-Look-For.jsx";
+import WhyMostOrganisationsNeverCalculateTheTotalCostOfSAPAccessManagement from "../../../blogs/Why-Most-Organisations-Never-Calculate-the-Total-Cost-of-SAP-Access-Management.jsx";
+import WhyAIIsSuddenlyAMajorTopicInSAPAccessManagement from "../../../blogs/Why-AI-Is-Suddenly-a-Major-Topic-in-SAP-Access-Management.jsx";
+import WhyIsThereAPermanentShortageOfSAPAccessManagementSpecialists from "../../../blogs/Why-Is-There-a-Permanent-Shortage-of-SAP-Access-Management-Specialists.jsx";
 
 const blogComponentMap = {
+  "sap-access-management-specialist-shortage": WhyIsThereAPermanentShortageOfSAPAccessManagementSpecialists,
+  "ai-in-sap-access-management": WhyAIIsSuddenlyAMajorTopicInSAPAccessManagement,
+  "total-cost-of-sap-access-management": WhyMostOrganisationsNeverCalculateTheTotalCostOfSAPAccessManagement,
+  "sap-user-access-reviews-what-auditors-look-for": SAPUserAccessReviewsWhatAuditorsLookFor,
+  "sap-sod-mitigation-what-actually-works": SAPSoDMitigationWhatActuallyWorks,
   "hardest-part-of-sap-security-isnt-the-technology": TheHardestPartOfSAPSecurity,
   "sap-certification-2025": SAPCertification2025,
   "autumn-2025-outlook": Autumn2025Outlook,
@@ -115,20 +126,44 @@ export default async function DynamicBlogPage({ params }) {
 
   const imageUrl = typeof metadata?.image === 'string' ? metadata.image : (metadata?.image?.src || "/images/black-logo-400.png");
 
+  const category = metadata?.category;
+  const blogName = metadata?.title;
+  const readTime = metadata?.readTime || "5";
+
   return (
     <>
+      <nav className="blog-breadcrumb-v2">
+        <Link href="/insights">Insights</Link>
+        {category && (
+          <>
+            <span>/</span>
+            <Link href={`/insights?category=${encodeURIComponent(category)}`}>
+              {category}
+            </Link>
+          </>
+        )}
+        <span>/</span>
+        <span className="current">{blogName}</span>
+      </nav>
+
       <div className="breach-article-wrapper">
-        <div className="breach-hero-banner">
+        <div className="blog-meta-row-v2">
+          <span>{readTime} MIN READ</span>
+        </div>
+
+        <div className="blog-title-row-v2">
+          <h1>{metadata?.title ?? "s4access"}</h1>
+          <BlogShareButton title={metadata?.title} />
+        </div>
+
+        <div className="blog-hero-image-v2">
           <Image
             src={imageUrl}
             alt={metadata?.title ?? "s4access blog"}
-            width={1200}
-            height={627}
+            fill
             priority
+            sizes="(max-width: 800px) 100vw, 1100px"
           />
-          <div className="hero-overlay-section">
-            <h1>{metadata?.title ?? "s4access"}</h1>
-          </div>
         </div>
 
         <div className="breach-article-content">

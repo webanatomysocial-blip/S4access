@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import Blogs from "../components/Blog";
@@ -11,6 +12,12 @@ export const metadata = {
   description: "Read how s4access supported customers with SAP access management, security improvements, and long-term business success over the year.",
 };
 
+
+const sections = [
+  { id: "a-year-of-strong-growth-s4access-and-its", title: "A Year of Strong Growth: s4access and Its Customers Moving Forward Together" },
+  { id: "key-focus-areas-in-2025", title: "Key Focus Areas in 2025" },
+  { id: "looking-ahead-to-an-exciting-2026", title: "Looking Ahead to an Exciting 2026" },
+];
 
 export default function Blog13() {
   const faqs = [
@@ -35,10 +42,8 @@ export default function Blog13() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="a-year-of-strong-growth-s4access-and-its">
             <h2>
               A Year of Strong Growth: s4access and Its Customers Moving Forward
               Together
@@ -58,7 +63,7 @@ export default function Blog13() {
             </p>
           </section>
 
-          <section>
+          <section id="key-focus-areas-in-2025">
             <h2>Key Focus Areas in 2025</h2>
             <p>
               We’ve spent much of 2025 focused on key areas shaping the SAP
@@ -75,7 +80,7 @@ export default function Blog13() {
             </p>
           </section>
 
-          <section>
+          <section id="looking-ahead-to-an-exciting-2026">
             <h2>Looking Ahead to an Exciting 2026</h2>
             <p>
               If 2025 felt like progress, we believe 2026 will take us a step
@@ -91,15 +96,14 @@ export default function Blog13() {
             </p>
           </section>
 
-          <section>
+          <section id="closing-thoughts">
             <p>
               Thank you to all our customers and partners for your trust and
               collaboration. We wish everyone a successful and exciting{" "}
               <strong>2026</strong>.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
   <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />
 

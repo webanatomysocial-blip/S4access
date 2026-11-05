@@ -1,6 +1,8 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
+import cta from "../blogs/blogs-images/Group.png";
 import Link from "next/link";
 import FAQTemplate from "../components/FAQTemplate.jsx";
 
@@ -10,6 +12,11 @@ export const metadata = {
 };
 
  
+const sections = [
+  { id: "you-define-the-service-level", title: "You Define the Service Level" },
+  { id: "how-do-we-make-this-happen", title: "How Do We Make This Happen?" },
+];
+
 export default function BetterSAPTickets() {
   const faqs = [
     {
@@ -33,9 +40,8 @@ export default function BetterSAPTickets() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               Our SAP Access Management Services handle over 1,000 service
               requests every month. That’s a lot of tickets, and every single
@@ -70,7 +76,7 @@ export default function BetterSAPTickets() {
             </p>
           </section>
 
-          <section>
+          <section id="you-define-the-service-level">
             <h2>You Define the Service Level</h2>
             <p>
               The{" "}
@@ -102,7 +108,7 @@ export default function BetterSAPTickets() {
             </p>
           </section>
 
-          <section>
+          <section id="how-do-we-make-this-happen">
             <h2>How Do We Make This Happen?</h2>
             <p>
               Now you might be wondering do our end users really need to learn
@@ -132,8 +138,7 @@ export default function BetterSAPTickets() {
               Together, we can make support faster, easier, and more effective.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       {/* FAQs Section */}
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
@@ -143,7 +148,7 @@ export default function BetterSAPTickets() {
       <section className="blog-container">
         <div className="blog-contact-us-section">
           <div className="blog-left-image only-windows">
-            <Image src="/blogs-images/Group.png" alt="Contact Us" />
+            <Image src={cta} alt="Contact Us" />
           </div>
 
           <div className="blog-right-content">

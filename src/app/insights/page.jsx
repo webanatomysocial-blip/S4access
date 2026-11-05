@@ -1,5 +1,5 @@
 import '../../css/Insights.css';
-import Blogs from '../../components/Blog.jsx';
+import InsightsBlogGrid from '../../components/InsightsBlogGrid.jsx';
 
 export const metadata = {
   alternates: {
@@ -20,7 +20,7 @@ function Insights() {
           Blogs
         </h1>
 
-        <Blogs limit="all" />
+        <InsightsBlogGrid />
       </section>
 
           </div>

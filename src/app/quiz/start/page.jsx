@@ -1,11 +1,5 @@
-"use client";
-import React from 'react';
-import QuizApp from '../../../quiz/QuizApp';
+import { notFound } from 'next/navigation';
 
 export default function QuizStartPage() {
-  return (
-    <>
-      <QuizApp />
-    </>
-  );
+  notFound();
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -10,6 +11,16 @@ export const metadata = {
   description: "Manual SAP Access Management creates security risks and operational inefficiencies. See how SAP Access Management Automation helps reduce costs.",
 };
 
+
+const sections = [
+  { id: "sap-access-management-automation-the-rea", title: "SAP Access Management Automation : The real cost of manual processes" },
+  { id: "the-true-cost-of-manual-access-managemen", title: "The True Cost of Manual Access Management" },
+  { id: "the-business-case-for-sap-access-managem", title: "The Business Case for SAP Access Management Automation" },
+  { id: "the-numbers-dont-lie", title: "The Numbers Don't Lie" },
+  { id: "why-s4access", title: "Why s4access?" },
+  { id: "the-decision", title: "The Decision" },
+  { id: "faqs", title: "FAQ’s" },
+];
 
 export default function Blog20() {
   const faqs = [
@@ -131,9 +142,8 @@ export default function Blog20() {
 }
       ` }} />
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="sap-access-management-automation-the-rea">
             <h2>SAP Access Management Automation : The real cost of manual processes</h2>
             <p>
               SAP access management automation reduces security risks, improves compliance, and eliminates inefficiencies caused by manual processes. In complex SAP environments, managing access manually does not scale, making automation essential for maintaining control, security, and operational efficiency.
@@ -146,7 +156,7 @@ export default function Blog20() {
             </p>
           </section>
 
-          <section>
+          <section id="the-true-cost-of-manual-access-managemen">
             <h2>The True Cost of Manual Access Management</h2>
             <p>
               When we talk about the "cost" of manual SAP access management, most organizations only think about IT staff time spent on ticket resolution and user provisioning. They don't account for the real expenses:
@@ -183,7 +193,7 @@ export default function Blog20() {
             </p>
           </section>
 
-          <section>
+          <section id="the-business-case-for-sap-access-managem">
             <h2>The Business Case for SAP Access Management Automation</h2>
             <p>
               s4access solves these challenges with intelligent automation designed specifically for SAP environments. Here's what changes:
@@ -205,7 +215,7 @@ export default function Blog20() {
             </p>
           </section>
 
-          <section>
+          <section id="the-numbers-dont-lie">
             <h2>The Numbers Don't Lie</h2>
             <p>Organizations implementing SAP access management automation see:</p>
             <ul>
@@ -217,7 +227,7 @@ export default function Blog20() {
             </ul>
           </section>
 
-          <section>
+          <section id="why-s4access">
             <h2>Why s4access?</h2>
             <p>
               s4access focuses purely on <Link href="/services/sap-access-management-review" style={{ color: 'inherit', textDecoration: 'underline' }}>SAP access management</Link>. We are familiar with the nuances of SAP authorization objects, role management, and compliance aspects not addressed by general IAM solutions.
@@ -232,7 +242,7 @@ export default function Blog20() {
             </ul>
           </section>
 
-          <section>
+          <section id="the-decision">
             <h2>The Decision</h2>
             <p>
               Manual SAP access management isn't just inefficient, it's expensive, risky, and unsustainable. Every day you delay automation is another day of unnecessary risk, wasted resources, and compliance exposure.
@@ -241,11 +251,10 @@ export default function Blog20() {
               The question isn't whether you can afford automation. It's whether you can afford not to implement it.
             </p>
           </section>
-          <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
+          <div id="faqs" className="faq-pad-section" style={{ paddingLeft: "10px" }}>
             <FAQTemplate title="FAQ’s" faqs={faqs} />
           </div>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

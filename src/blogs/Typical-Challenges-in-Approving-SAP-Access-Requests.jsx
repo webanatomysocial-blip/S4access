@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img23 from './blogs-images/1.jpg';
@@ -12,6 +13,14 @@ export const metadata = {
   description: "Explore the common challenges organizations face when approving SAP access requests. Learn best practices to streamline the process and enhance security.",
 };
 
+
+const sections = [
+  { id: "role-design-and-clarity", title: "Role Design and Clarity" },
+  { id: "approval-process-overload", title: "Approval Process Overload" },
+  { id: "too-many-roles-per-user-account", title: "Too Many Roles per User Account" },
+  { id: "weak-role-ownership", title: "Weak Role Ownership" },
+  { id: "limited-transparency-to-access-leakage", title: "Limited Transparency to Access Leakage" },
+];
 
 export default function Blog5() {
   const faqs = [
@@ -35,10 +44,8 @@ export default function Blog5() {
   return (
     <>
       
-      <div className="breach-article-wrapper">
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               Approving SAP access requests is not just a formality—it requires
               careful judgment and can directly impact the amount of access
@@ -48,7 +55,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="role-design-and-clarity">
             <h2>Role Design and Clarity</h2>
             <p>
               Access requests rely heavily on both on how clearly job roles of
@@ -61,7 +68,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="approval-process-overload">
             <h2>Approval Process Overload</h2>
             <p>
               Adding too many approval steps can slow down the process without
@@ -71,7 +78,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="too-many-roles-per-user-account">
             <h2>Too Many Roles per User Account</h2>
             <p>
               When users accumulate multiple roles, they may unintentionally
@@ -82,7 +89,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="weak-role-ownership">
             <h2>Weak Role Ownership</h2>
             <p>
               If no one is accountable for the contents of a system role, its
@@ -94,7 +101,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="limited-transparency-to-access-leakage">
             <h2>Limited Transparency to Access Leakage</h2>
             <h3>Recommendations:</h3>
             <p>
@@ -121,8 +128,7 @@ export default function Blog5() {
               processes for SAP access management.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />
       </div>

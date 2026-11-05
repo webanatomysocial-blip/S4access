@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -9,6 +10,18 @@ export const metadata = {
   title: "Understanding SAP Role Bloat and Rising FUE Licensing Cost",
   description: "Find out how excessive SAP role permissions can inflate FUE requirements, raise licensing costs, and impact access governance over time.",
 };
+
+const sections = [
+  { id: "how-excess-roles-can-increase-sap-fue-li", title: "How Excess Roles Can Increase SAP FUE Licensing Costs" },
+  { id: "what-is-fue-and-why-does-it-matter", title: "What Is FUE and Why Does It Matter?" },
+  { id: "what-is-role-bloat", title: "What Is Role Bloat?" },
+  { id: "how-role-bloat-directly-inflates-fue-cos", title: "How Role Bloat Directly Inflates FUE Costs" },
+  { id: "why-this-often-goes-unnoticed-until-it-i", title: "Why This Often Goes Unnoticed Until It Is Expensive" },
+  { id: "the-migration-window-is-where-it-often-g", title: "The Migration Window Is Where It Often Gets Locked In" },
+  { id: "what-good-role-governance-looks-like-in", title: "What Good Role Governance Looks Like in Practice" },
+  { id: "key-takeaways", title: "Key Takeaways" },
+  { id: "faqs", title: "Frequently Asked Questions" },
+];
 
 export default function SAPRoleBloat() {
   const faqs = [
@@ -118,16 +131,15 @@ export default function SAPRoleBloat() {
 }
       ` }} />
 
-      <div className="breach-article-wrapper">
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="how-excess-roles-can-increase-sap-fue-li">
             <h2>How Excess Roles Can Increase SAP FUE Licensing Costs</h2>
             <p>
               Most organisations assume their SAP licensing costs are a contract problem. In reality, they are often an access problem, one that has been quietly building for years. Understanding this connection is the first step to doing something about it.
             </p>
           </section>
 
-          <section>
+          <section id="what-is-fue-and-why-does-it-matter">
             <h2>What Is FUE and Why Does It Matter?</h2>
             <p>
               Full User Equivalent (FUE) is the licensing unit used by <Link href="/services/sap-s4-access-implementation" style={{ color: 'inherit', textDecoration: 'underline' }}>SAP for S/4HANA</Link> Cloud and RISE with SAP. Unlike the previous model, organisations no longer purchase fixed quantities of each named-user type – instead they purchase a bank of FUEs, which they allocate among users according to access requirements.
@@ -143,7 +155,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="what-is-role-bloat">
             <h2>What Is Role Bloat?</h2>
             <p>
               Role bloat happens when SAP roles accumulate more authorisations than the job function actually requires. This usually occurs unintentionally and over time, in the form of:
@@ -159,7 +171,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="how-role-bloat-directly-inflates-fue-cos">
             <h2>How Role Bloat Directly Inflates FUE Costs</h2>
             <p>
               This is where the two problems become one.
@@ -175,7 +187,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="why-this-often-goes-unnoticed-until-it-i">
             <h2>Why This Often Goes Unnoticed Until It Is Expensive</h2>
             <p>
               Role bloat is invisible unless you are specifically looking for it.
@@ -188,7 +200,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="the-migration-window-is-where-it-often-g">
             <h2>The Migration Window Is Where It Often Gets Locked In</h2>
             <p>
               For many organisations, the S/4HANA migration is the moment role bloat becomes embedded in the new environment.
@@ -204,7 +216,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="what-good-role-governance-looks-like-in">
             <h2>What Good Role Governance Looks Like in Practice</h2>
             <p>
               Addressing the role bloat problem cannot be treated as a one-off clean-up task. It must address the root cause, or the roles will simply become bloated again.
@@ -221,7 +233,7 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <section>
+          <section id="key-takeaways">
             <h2>Key Takeaways</h2>
             <ul>
               <li>FUE classification is based on assigned authorisations, not actual usage</li>
@@ -239,11 +251,10 @@ export default function SAPRoleBloat() {
             </p>
           </section>
 
-          <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
+          <div id="faqs" className="faq-pad-section" style={{ paddingLeft: "10px" }}>
             <FAQTemplate title="Frequently Asked Questions" faqs={faqs} />
           </div>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 // import img22 from './blogs-images/2.jpg';
@@ -12,22 +13,18 @@ export const metadata = {
 };
 
 
+const sections = [
+  { id: "introduction", title: "Introduction" },
+  { id: "what-were-seeing-in-the-field", title: "What We're Seeing in the Field" },
+  { id: "is-there-a-way-forward", title: "Is There a Way Forward?" },
+];
+
 export default function Blog2() {
   return (
     <>
       
-      <div className="breach-article-wrapper">
-        {/* Hero Section */}
-        {/* <div className="breach-hero-banner">
-        <Image src={img22} alt="" />
-        <div className="hero-overlay-section">
-          <h1>Autumn 2025 Outlook: Navigating SAP Security and Access Management in a New Market Reality – Is There a Way Forward?</h1>
-        </div>
-      </div> */}
-
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="introduction">
             <h2>Introduction</h2>
             <p>
               As we step into autumn 2025, the European business landscape is
@@ -45,7 +42,7 @@ export default function Blog2() {
             </p>
           </section>
 
-          <section>
+          <section id="what-were-seeing-in-the-field">
             <h2>What We're Seeing in the Field</h2>
             <p>From our work, several patterns are becoming clear:</p>
             <ul>
@@ -73,7 +70,7 @@ export default function Blog2() {
             </ul>
           </section>
 
-          <section>
+          <section id="is-there-a-way-forward">
             <h2>Is There a Way Forward?</h2>
             <p>
               <strong> Easier said than done? Absolutely.</strong> Saving and
@@ -110,21 +107,7 @@ export default function Blog2() {
               success.
             </p>
           </section>
-        </div>
-        {/* <section className="news-blogs-section-inner-blog-page">
-        <div className=" heading-news-blog">
-          <h1 className="big-heading-text-black">Recent Blogs</h1>
-
-        </div>
-
-        <div className="news-blogs-container">
-
-          <Blogs />
-
-
-        </div>
-      </section> */}
-      </div>
+        </BlogArticleLayout>
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

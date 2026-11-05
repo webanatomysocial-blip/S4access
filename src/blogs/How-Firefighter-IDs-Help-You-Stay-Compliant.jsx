@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import Blogs from "../components/Blog";
@@ -11,6 +12,16 @@ export const metadata = {
   description: "Discover how SAP Firefighter IDs help control emergency access, improve compliance, reduce audit risks, and strengthen SAP security",
 };
 
+
+const sections = [
+  { id: "what-are-firefighter-ids", title: "What Are Firefighter IDs?" },
+  { id: "why-use-firefighter-ids", title: "Why Use Firefighter IDs?" },
+  { id: "key-components-of-firefighter-access", title: "Key Components of Firefighter Access" },
+  { id: "how-it-works", title: "How It Works" },
+  { id: "best-practices-for-managing-firefighter", title: "Best Practices for Managing Firefighter IDs" },
+  { id: "common-pitfalls-to-avoid", title: "Common Pitfalls to Avoid" },
+  { id: "to-conclude", title: "To conclude" },
+];
 
 export default function Blog5() {
   const faqs = [
@@ -35,10 +46,8 @@ export default function Blog5() {
     <>
       
 
-      <div className="breach-article-wrapper">
-        {/* Blog Content */}
-        <div className="breach-article-content">
-          <section>
+      <BlogArticleLayout sections={sections} title={metadata.title}>
+          <section id="overview">
             <p>
               In the world of SAP security and compliance, emergency access is a
               necessary but sensitive topic. When critical issues arise - like
@@ -48,7 +57,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="what-are-firefighter-ids">
             <h2>What Are Firefighter IDs?</h2>
             <p>
               Firefighter IDs (also known as Emergency Access IDs) are special
@@ -62,7 +71,7 @@ export default function Blog5() {
             </p>
           </section>
 
-          <section>
+          <section id="why-use-firefighter-ids">
             <h2>Why Use Firefighter IDs? </h2>
             <p>Here are a few scenarios where Firefighter IDs are essential:</p>
             <ul>
@@ -84,7 +93,7 @@ export default function Blog5() {
               to audit issues, security risks, and compliance violations.
             </p>
           </section>
-          <section>
+          <section id="key-components-of-firefighter-access">
             <h2>Key Components of Firefighter Access</h2>
             <ul>
               <li>
@@ -106,7 +115,7 @@ export default function Blog5() {
             </ul>
           </section>
 
-          <section>
+          <section id="how-it-works">
             <h2>How It Works </h2>
             <ul>
               <li className="number-points">
@@ -132,7 +141,7 @@ export default function Blog5() {
             </ul>
           </section>
 
-          <section>
+          <section id="best-practices-for-managing-firefighter">
             <h2>Best Practices for Managing Firefighter IDs </h2>
             <ul>
               <li className="number-points">
@@ -152,7 +161,7 @@ export default function Blog5() {
               </li>
             </ul>
           </section>
-          <section>
+          <section id="common-pitfalls-to-avoid">
             <h2>Common Pitfalls to Avoid</h2>
             <ul>
               <li className="number-points">
@@ -170,7 +179,7 @@ export default function Blog5() {
             </ul>
             <p></p>
           </section>
-          <section>
+          <section id="to-conclude">
             <h2>To conclude</h2>
             <p>
               Firefighter IDs are a powerful tool for managing emergency access
@@ -185,8 +194,7 @@ export default function Blog5() {
               workload, and ensure faster, compliant audit reporting.
             </p>
           </section>
-        </div>
-      </div>
+        </BlogArticleLayout>
 
       <div className="faq-pad-section" style={{ paddingLeft: "10px" }}>
         <FAQTemplate title="FAQs" faqs={faqs} />

@@ -1,18 +1,5 @@
-import React from 'react';
-import Quiz from '../../quiz/Quiz';
-
-export const metadata = {
-  alternates: {
-    canonical: "/quiz",
-  },
-  title: "SAP Access Governance Maturity Quiz",
-  description: "Take the SAP Access Governance Maturity Quiz to benchmark your organization.",
-};
+import { notFound } from 'next/navigation';
 
 export default function QuizPage() {
-  return (
-    <>
-      <Quiz />
-    </>
-  );
+  notFound();
 }
