@@ -6,7 +6,7 @@ import Lenis from '@studio-freight/lenis';
 
 function LenisProvider({ children }) {
   const [lenis, setLenis] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+
 
   useEffect(() => {
     const newLenis = new Lenis({
@@ -22,7 +22,6 @@ function LenisProvider({ children }) {
     });
 
     setLenis(newLenis);
-    setIsLoading(false);
 
     function raf(time) {
       newLenis.raf(time);
@@ -35,10 +34,6 @@ function LenisProvider({ children }) {
       setLenis(null);
     };
   }, []);
-
-  if (isLoading) {
-    return null;
-  }
 
   return (
     <LenisContext.Provider value={lenis}>

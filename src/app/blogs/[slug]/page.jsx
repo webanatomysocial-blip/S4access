@@ -132,6 +132,18 @@ export default async function DynamicBlogPage({ params }) {
 
   return (
     <>
+      {metadata?.jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(metadata.jsonLd) }}
+        />
+      )}
+      {metadata?.faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(metadata.faqJsonLd) }}
+        />
+      )}
       <nav className="blog-breadcrumb-v2">
         <Link href="/insights">Insights</Link>
         {category && (

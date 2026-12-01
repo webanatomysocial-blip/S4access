@@ -151,7 +151,7 @@ export default function SAPLicenseCompliance() {
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cumque fugit quam quidem eius corporis consequatur distinctio
             </p>
             <div className="image-container-showcase">
-              <Image src={case1img} alt="case study" />
+              <Image src={case1img} alt="case study" loading="lazy" />
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function SAPLicenseCompliance() {
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Cumque fugit quam quidem eius corporis consequatur distinctio
             </p>
             <div className="image-container-showcase">
-              <Image src={case2img} alt="case study" />
+              <Image src={case2img} alt="case study" loading="lazy" />
             </div>
           </div>
         </div>

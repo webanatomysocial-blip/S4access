@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
+import FAQTemplate from "../components/FAQTemplate.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -254,6 +255,25 @@ export default function WhyIsThereAPermanentShortageOfSAPAccessManagementSpecial
             </ul>
           </section>
         </BlogArticleLayout>
+
+      <FAQTemplate title="FAQs" faqs={[
+        {
+          question: "How can a shortage of SAP Access Management specialists affect business transformation?",
+          answer: "A shortage can delay role redesign, increase access risks and slow transformation programmes. The key concern for executives is whether governance and security controls can keep pace with business change.",
+        },
+        {
+          question: "How does the shortage of SAP Access Management experts affect S/4HANA projects?",
+          answer: "Limited expertise can delay role redesign, access risk assessments and security decisions. Addressing these requirements early helps organisations avoid last-minute control issues and transformation delays.",
+        },
+        {
+          question: "When should organisations review their SAP Access Management capabilities?",
+          answer: "Review them before major SAP transformations, significant organisational changes or new compliance requirements. Regular assessments can identify skill gaps before they affect security, operations or delivery timelines.",
+        },
+        {
+          question: "How should executives plan for the long-term shortage of SAP Access Management specialists?",
+          answer: "Executives should identify critical capability gaps, plan resources alongside SAP transformation roadmaps and balance internal development with external expertise. AI can improve productivity, but long-term capability remains essential.",
+        },
+      ]} />
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

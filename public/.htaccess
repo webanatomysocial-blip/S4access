@@ -1,5 +1,7 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
 
 # Enable Gzip Compression
 <IfModule mod_deflate.c>
@@ -52,12 +54,45 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
+  # Old site URLs -> new pages (single-hop 301, before the HTTPS rule)
+  RewriteRule ^go-beyond-sap-sod/?$ https://s4access.com/services/access-risk-sod-management [R=301,L]
+  RewriteRule ^concerns-with-display-roles/?$ https://s4access.com/blogs/building-display-roles-the-smart-way-in-sap-s4hana [R=301,L]
+  RewriteRule ^update-your-authorization-concept-for-rpa/?$ https://s4access.com/services/authorisation-concept-owner [R=301,L]
+  RewriteRule ^category/yleinen/?$ https://s4access.com/insights [R=301,L]
+  RewriteRule ^sap-access-management-consultant-guide/?$ https://s4access.com/blogs/sap-access-management-consultant-guide [R=301,L]
+  RewriteRule ^sod-stratergy-approach/?$ https://s4access.com/services/sod-strategy-approach [R=301,L]
+  RewriteRule ^Contact/?$ https://s4access.com/contact [R=301,L]
+  RewriteRule ^sap-authorisation-concept-owner/?$ https://s4access.com/customer-success/sap-authorisation-concept-owner [R=301,L]
+  RewriteRule ^s4-access-management-review/?$ https://s4access.com/customer-success/s4-access-management-review [R=301,L]
+  RewriteRule ^s4-transition-analysis/?$ https://s4access.com/customer-success/s4-transition-analysis [R=301,L]
+  RewriteRule ^s4-hana-fiori-transformation/?$ https://s4access.com/customer-success/s4-hana-fiori-transformation [R=301,L]
+  RewriteRule ^blogs/Is-SAP-Certification-Still-Valid-for-Your-Career-in-2025/?$ https://s4access.com/blogs/sap-certification-2025 [NC,R=301,L]
+  RewriteRule ^blogs/How-Leading-CISOs-Are-Approaching-SAP-Access-Management-in-2026/?$ https://s4access.com/blogs/sap-access-management-ciso-2026 [NC,R=301,L]
+  RewriteRule ^blogs/RICEFW-Security-Guidelines/?$ https://s4access.com/blogs/ricefw-security-guidelines-building-security-into-custom-developments-part-i [NC,R=301,L]
+  RewriteRule ^blogs/A-Year-of-Strong-Growth-s4access-and-Its-Customers-Moving-Forward-Together/?$ https://s4access.com/blogs/a-year-of-strong-growth-s4access [NC,R=301,L]
+  RewriteRule ^blogs/Native-HANA-database-authorizations/?$ https://s4access.com/blogs/native-hana-database-authorizations [R=301,L]
+  RewriteRule ^blogs/SoD-Management-Concepts/?$ https://s4access.com/blogs/sod-management-concepts [R=301,L]
+  RewriteRule ^blogs/Autumn-2025-Outlook/?$ https://s4access.com/blogs/autumn-2025-outlook [R=301,L]
+  RewriteRule ^blogs/Your-Partner-for-Efficient-SAP-Access/?$ https://s4access.com/blogs/your-partner-for-efficient-sap-access [R=301,L]
+  RewriteRule ^blogs/One-of-your-employees-can-probably-approve-their-own-purchase-orders-are-you-aware-of-it/?$ https://s4access.com/blogs/sap-access-governance-sod-risk [NC,R=301,L]
+
   # 0. Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # 1. Remove trailing slash
   RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+  # 1b. Old mixed-case blog URLs -> lowercase slugs (only when the URL has capitals, to avoid loops)
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^blogs/typical-challenges-in-approving-sap-access-requests$ /blogs/typical-challenges-in-approving-sap-access-requests [NC,R=301,L]
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^blogs/turning-frustration-into-value$ /blogs/turning-frustration-into-value [NC,R=301,L]
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^blogs/building-display-roles-the-smart-way-in-sap-s4hana$ /blogs/building-display-roles-the-smart-way-in-sap-s4hana [NC,R=301,L]
+  RewriteCond %{REQUEST_URI} [A-Z]
+  RewriteRule ^blogs/best-practices-and-pitfalls$ /blogs/best-practices-and-pitfalls [NC,R=301,L]
+  RewriteRule ^blogs/ricefw-security-guidelines-part-2$ /blogs/ricefw-security-guidelines-building-security-into-custom-developments-part-ii [NC,R=301,L]
 
   # 2. If the requested path + .html exists, serve that file instead
   # (This prevents Apache from serving the directory listing if a .html file shares the same name)
@@ -69,10 +104,10 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 4. If nothing matches, serve the Next.js 404 page
+  # 4. If nothing matches, return a real 404 status with the Next.js 404 page
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ /404.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # SEO Redirects
@@ -96,10 +131,18 @@ Redirect 301 /s4-access-architecture-design https://s4access.com/services/securi
 
 
 # Blogs Redirections
-Redirect 301 /blogs/ricefw-security-guidelines-part-2 https://s4access.com/blogs/ricefw-security-guidelines-building-security-into-custom-developments-part-ii
 Redirect 301 /blogs/how-leading-cisos-are-approaching-sap-access-management-in-2026 https://s4access.com/blogs/sap-access-management-ciso-2026
 Redirect 301 /blogs/a-year-of-strong-growth-s4access-and-its-customers-moving-forward-together https://s4access.com/blogs/a-year-of-strong-growth-s4access
 
+
+
+# Keep the staging copy (s4access.mosol9.in) out of Google
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "mosol9\.in$" IS_STAGING
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=IS_STAGING
+</IfModule>
 
 # Add proper MIME types
 <IfModule mod_mime.c>

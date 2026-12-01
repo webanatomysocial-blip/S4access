@@ -300,7 +300,7 @@ export default function SAPAccessReview() {
                             Assessed governance, processes, and technical configuration using the s4access SAP Access Analytics Platform to identify critical issues.
                         </p>
                         <div className="image-container-showcase">
-                            <Image src={case1img} alt="case study" />
+                            <Image src={case1img} alt="case study" loading="lazy" />
                         </div>
                     </div>
                 </div>
@@ -315,7 +315,7 @@ export default function SAPAccessReview() {
 
                         </p>
                         <div className="image-container-showcase">
-                            <Image src={case2img} alt="case study" />
+                            <Image src={case2img} alt="case study" loading="lazy" />
                         </div>
                     </div>
                 </div>

@@ -22,6 +22,10 @@ export const metadata = {
   alternates: {
     canonical: "/s4accessprojects",
   },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 

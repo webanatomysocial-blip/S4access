@@ -58,6 +58,8 @@
   width: 55%;
   height: auto;
   border-radius: 10px;
+  object-fit: contain;
+  aspect-ratio: auto;
 }
 
 
@@ -179,12 +181,59 @@
   background: #f6f6f6;
   display: flex !important;
   justify-content: space-between;
-  align-items: end;
+  align-items: center;
   flex-direction: row !important;
+  flex-wrap: wrap;
   padding: 32px 40px;
   margin-bottom: 24px;
   border-radius: 2px;
   width: 100%;
+}
+
+.open-role-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  list-style: none;
+}
+
+.open-role-summary-row::-webkit-details-marker {
+  display: none;
+}
+
+.open-role-description {
+  flex-basis: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: justify;
+}
+
+.open-role-description p {
+  text-align: justify;
+}
+
+.open-role-description ul {
+  list-style: disc !important;
+  list-style-type: disc !important;
+  list-style-position: outside !important;
+  padding-left: 28px !important;
+  margin: 0 0 16px 0 !important;
+  display: block !important;
+}
+
+.open-role-description li {
+  display: list-item !important;
+  list-style: disc !important;
+  list-style-type: disc !important;
+  list-style-position: outside !important;
+  overflow: visible !important;
+  height: auto !important;
+  margin-bottom: 8px;
+  text-align: justify;
 }
 
 .open-role-info {
@@ -432,25 +481,27 @@
     display: flex;
     flex-direction: column;
     padding: 60px 20px;
-    width: 88%;
+    width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
   }
 
   .careers-open-roles-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: 0px;
-    padding: 10px 20px 10px 27px;
-    width: 80%;
+    padding: 10px 0;
+    width: 100%;
+    box-sizing: border-box;
   }
- 
+
 
   .careers-open-roles-header {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    width: 90%;
+    width: 100%;
   }
 
   .open-role-card {

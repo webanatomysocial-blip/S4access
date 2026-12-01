@@ -48,7 +48,7 @@ function Header(props) {
     return pathname?.startsWith(path) ? 'active' : '';
   };
 
-  const isBlackBg = pathname === '/insights' || pathname?.startsWith('/blogs') || pathname?.startsWith('/customer-success') || pathname?.startsWith('/services');
+  const isBlackBg = pathname === '/insights' || pathname?.startsWith('/blogs') || pathname?.startsWith('/customer-success') || pathname?.startsWith('/services') || (pathname?.startsWith('/careers/') && pathname !== '/careers');
   const initialBgColor = isBlackBg ? '#000000' : 'transparent';
 
   if (pathname === '/quiz' || pathname === '/quiz/start') {

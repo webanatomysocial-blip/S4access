@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
+import FAQTemplate from "../components/FAQTemplate.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -239,6 +240,25 @@ export default function WhyAIIsSuddenlyAMajorTopicInSAPAccessManagement() {
             </ul>
           </section>
         </BlogArticleLayout>
+
+      <FAQTemplate title="FAQs" faqs={[
+        {
+          question: "Can AI reduce the complexity of SAP Access Management?",
+          answer: "AI may help organisations understand complex roles, access relationships and accumulated design decisions. However, simplifying the environment still requires sound governance, clear ownership and informed decisions.",
+        },
+        {
+          question: "What should organisations evaluate before adopting AI for SAP Access Management?",
+          answer: "Organisations should identify the business problem they want to solve, assess data quality and security requirements, and establish clear accountability. Any proposed use case should deliver measurable value rather than simply introduce new technology.",
+        },
+        {
+          question: "Why is governance important when introducing AI into SAP Access Management?",
+          answer: "AI-generated insights need appropriate review, clear ownership and accountability. Organisations must ensure that access decisions remain aligned with security objectives, business requirements and established control frameworks.",
+        },
+        {
+          question: "Where could AI create the most value in SAP Access Management?",
+          answer: "One promising area is helping stakeholders understand complex access relationships and the consequences of design decisions. This could improve discussions between security teams, business owners, auditors and senior management.",
+        },
+      ]} />
 
       <section className="blog-container">
         <div className="blog-contact-us-section">

@@ -16,10 +16,6 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Leading SAP Access Management Specialists",
-    description:
-      "Welcome to s4access, your go-to solution for SAP access management!",
-    url: "https://s4access.com",
     siteName: "s4access",
     images: [
       {

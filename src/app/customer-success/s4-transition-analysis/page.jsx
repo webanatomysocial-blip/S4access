@@ -11,8 +11,8 @@ export const metadata = {
   alternates: {
     canonical: "/customer-success/s4-transition-analysis",
   },
-  title: "SAP S/4 Transition Analysis Zero Disruptions",
-  description: "A multinational material handling company used SAP S/4 transition analysis to plan resources optimally, assess Fiori readiness and prevent project disruptions",
+  title: "SAP S/4 Transition Analysis for Smoother Project Delivery!",
+  description: "See how a global material handling company used SAP S/4 transition analysis to plan resources, assess Fiori readiness and avoid project disruption today.",
   openGraph: {
     images: [
       { url: img4.src }

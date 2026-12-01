@@ -11,8 +11,8 @@ export const metadata = {
   alternates: {
     canonical: "/careers",
   },
-  title: "SAP Access Management Careers\n        ",
-  description: "Join S4Access and build your career in SAP consulting. Explore exciting opportunities, grow your skills, and make an impact with our team.",
+  title: "SAP Careers in Access Management | Join s4access Team",
+  description: "Explore career opportunities at s4access and work with SAP access management experts on projects that strengthen security, compliance and access governance",
 };
 
 
@@ -212,11 +212,24 @@ const Careers = () => {
           </div> */}
 
 
-          <div className="open-role-card"> 
+          {/* <div className="open-role-card">
+            <div className="open-role-info">
+              <h3 className="sub-big-heading-text-black-openroles">Associate SAP Consultant (Finnish speaking)</h3>
+            </div><br />
+            <a href="https://s4access.careers.haileyhr.app/en-GB/job/d2cecbb3-f88b-4005-8543-00c9ba8001db/5270b956-8220-4a62-a6e9-54daa5ed2009/b8a4bc64-34c7-406b-b646-a02578f6d57d" className="main-button-blue ">
+              Apply Now<span><i className="bi bi-arrow-up-right"></i></span>
+            </a>
+          </div> */}
 
-          <h3 className="sub-big-heading-text-black">No Open Positions</h3>
-
+          <div className="open-role-card">
+            <div className="open-role-info">
+              <h3 className="sub-big-heading-text-black-openroles">Senior Consultant – SAP BTP, Security &amp; GRC (Technical)</h3>
+            </div><br />
+            <a href="/careers/senior-consultant-sap-btp-security-grc" className="main-button-blue ">
+              Apply Now<span><i className="bi bi-arrow-up-right"></i></span>
+            </a>
           </div>
+
 
 
 

@@ -138,7 +138,7 @@ export default function SAPAuthorisationRedesign() {
                             Read More  <i className="bi bi-arrow-right arrow-icon"></i>
                         </Link>
                         <div className="image-container-showcase">
-                            <Image src={case1img} alt="case study" />
+                            <Image src={case1img} alt="case study" loading="lazy" />
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@ export default function SAPAuthorisationRedesign() {
                             Read More  <i className="bi bi-arrow-right arrow-icon"></i>
                         </Link>
                         <div className="image-container-showcase">
-                            <Image src={case2img} alt="case study" />
+                            <Image src={case2img} alt="case study" loading="lazy" />
                         </div>
                     </div>
                 </div>

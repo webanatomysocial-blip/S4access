@@ -11,8 +11,8 @@ export const metadata = {
   alternates: {
     canonical: "/customer-success/s4-hana-fiori-transformation",
   },
-  title: "From Failed Go-Live to Full Fiori Adoption",
-  description: "How s4access rescued a failed SAP S/4HANA go-live reengineered role design, GRC implementation, SoD checks and full transition from SAP GUI to Fiori.",
+  title: "S/4HANA Fiori Transformation | Customer Success Story",
+  description: "See how s4access transformed SAP S/4HANA access and Fiori UX for a global home furnishing brand with redesigned roles and GRC tools for go-live success.",
   openGraph: {
     images: [
       { url: img1.src }

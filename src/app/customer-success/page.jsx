@@ -10,8 +10,8 @@ export const metadata = {
   alternates: {
     canonical: "/customer-success",
   },
-  title: "SAP Access Management Customer Success Stories",
-  description: "See how Nordic companies achieve long-term SAP access management success with s4access. Real customer results, easy onboarding and partnerships built to last.",
+  title: "SAP Access Management Customer Success Stories and Results",
+  description: "Explore how Nordic organisations improve SAP access management with s4access, from proven results and smooth onboarding to partnerships built to last long.",
 };
 
 

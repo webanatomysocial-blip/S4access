@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../css/ServiceTabs.css'
 
 const services = [
@@ -88,10 +88,12 @@ const services = [
 
 const ServiceTabs = () => {
     const [activeTab, setActiveTab] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => setIsMobile(window.innerWidth <= 800), []);
 
     return (
         <div className="main-tab-container">
-            {window.innerWidth <= 800 ? (
+            {isMobile ? (
                 // Mobile: Accordion layout
                 <div className="main-tab-left-container">
                     {services.map((service, index) => (

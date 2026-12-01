@@ -22,8 +22,8 @@ export const metadata = {
   alternates: {
     canonical: "/services/authorisation-concept-owner",
   },
-  title: "SAP Authorization Concept Owner Service",
-  description: "Struggling to fill your SAP Authorization Concept Owner role? Outsourced service delivering SAP expertise, audit compliance and licence cost savings daily.",
+  title: "SAP Authorisation Concept Owner Services at s4access",
+  description: "Explore SAP Authorisation Concept Owner services by s4access. We manage access, streamline processes and support audit compliance and licence optimisation",
 };
 
 
@@ -153,7 +153,7 @@ export default function SAPAuthorisationConceptOwnerService() {
               Implemented structured passive user removal and optimized SAP license usage for consistent, secure access management.
             </p>
             <div className="image-container-showcase">
-              <Image src={case1img} alt="case study" />
+              <Image src={case1img} alt="case study" loading="lazy" />
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function SAPAuthorisationConceptOwnerService() {
               Reduced SAP_ALL profile usage and enhanced audit compliance, improving system security and cost efficiency.
             </p>
             <div className="image-container-showcase">
-              <Image src={case2img} alt="case study" />
+              <Image src={case2img} alt="case study" loading="lazy" />
             </div>
           </div>
         </div>

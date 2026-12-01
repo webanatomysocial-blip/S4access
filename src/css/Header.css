@@ -102,6 +102,14 @@ a{
   line-height: 1.3em;
   /* text-transform: capitalize; */
 }
+.sub-big-heading-text-black-openroles {
+  color: rgb(0, 0, 0);
+  font-family: "barlow", monospace;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3em;
+  /* text-transform: capitalize; */
+}
 
 .sub-big-heading-text-black-lite {
   color: rgb(0, 0, 0);
@@ -655,6 +663,13 @@ nav.scrolled {
     font-family: "barlow", monospace;
     font-size: 22px;
     font-weight: 600;
+    line-height: 1.3em;
+  }
+  .sub-big-heading-text-black-openroles {
+    color: rgb(0, 0, 0);
+    font-family: "barlow", monospace;
+    font-size: 18px;
+    font-weight: 400;
     line-height: 1.3em;
   }
 

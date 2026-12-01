@@ -4,8 +4,8 @@ export const metadata = {
   alternates: {
     canonical: "/contact",
   },
-  title: "Contact us SAP Access Management Specialist",
-  description: "Get in touch with s4access – SAP access governance & compliance\nspecialists. Fill out our contact form or call us to secure your enterprise access management",
+  title: "Contact s4access | SAP Access Management Experts Team",
+  description: "Contact s4access for expert SAP access management support. Discuss your requirements with our team and find the right approach for your organisation",
 };
 
 

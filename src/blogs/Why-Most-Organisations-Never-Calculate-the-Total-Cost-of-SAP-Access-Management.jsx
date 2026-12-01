@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BlogArticleLayout from "../components/blog/BlogArticleLayout.jsx";
+import FAQTemplate from "../components/FAQTemplate.jsx";
 import React from "react";
 import "./Internal-Blog.css";
 import cta from "../blogs/blogs-images/Group.png";
@@ -318,6 +319,25 @@ export default function WhyMostOrganisationsNeverCalculateTheTotalCostOfSAPAcces
             </ul>
           </section>
         </BlogArticleLayout>
+
+      <FAQTemplate title="FAQs" faqs={[
+        {
+          question: "Why do organisations struggle to calculate the total cost of SAP Access Management?",
+          answer: "Costs are spread across IT, security, audit, consulting, business operations and transformation budgets. Without a consolidated view, organisations can track individual expenses but miss the overall cost of managing SAP access.",
+        },
+        {
+          question: "What hidden factors increase the long-term cost of SAP Access Management?",
+          answer: "Complex role structures, unclear ownership, undocumented decisions and frequent exceptions can increase maintenance effort, specialist dependency and remediation costs over time.",
+        },
+        {
+          question: "How does SAP role complexity affect the total cost of access management?",
+          answer: "Complex roles require more analysis, maintenance, testing and review. Over time, they can increase specialist dependency and make routine changes or major SAP transformations more expensive.",
+        },
+        {
+          question: "What should executives measure to understand SAP Access Management costs?",
+          answer: "Executives should consider software and service expenses alongside internal staff effort, business approval time, audit remediation, role maintenance, exception handling and transformation support.",
+        },
+      ]} />
 
       <section className="blog-container">
         <div className="blog-contact-us-section">
